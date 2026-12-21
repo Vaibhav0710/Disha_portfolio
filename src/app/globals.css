@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+@theme {
+  --color-*: initial;
+  --color-oxblood: #4a0d1d;
+  --color-oxblood-soft: #6b182e;
+  --color-plum: #5c2231;
+  --color-mauve: #7d3e4e;
+  --color-rose: #a64b63;
+  --color-petal: #f7b2c8;
+  --color-line: #d99bb2;
+  --color-pink: #ffd1e3;
+  --color-pink-deep: #f9c6da;
+  --color-blush: #ffe6f0;
+  --color-blush-light: #fff0f6;
+  --color-cream: #fcf6eb;
+  --color-leaf: #5a7d3a;
+  --color-gold: #d9a938;
+  --color-white: #ffffff;
+
+  --font-display: var(--font-anton), Impact, sans-serif;
+  --font-script: var(--font-great-vibes), cursive;
+  --font-body: var(--font-courier-prime), "Courier New", monospace;
+
+  --radius-sm: 4px;
+  --radius-md: 14px;
+  --radius-lg: 24px;
+
+  --animate-flower-spin: flower-spin 32s linear infinite;
+  --animate-flower-bloom: flower-bloom 6s ease-in-out infinite;
+  --animate-star-twinkle: star-twinkle 4.5s ease-in-out infinite;
+  --animate-petal: petal-float 10s ease-in-out infinite;
+  --animate-petal-slow: petal-float 13s ease-in-out 3s infinite;
+
+  @keyframes flower-spin {
+    50% { transform: rotate(180deg) scale(1.06); }
+    100% { transform: rotate(360deg); }
+  }
+  @keyframes flower-bloom {
+    0%, 100% { transform: scale(1); opacity: 0.9; }
+    50% { transform: scale(1.1) rotate(12deg); opacity: 1; }
+  }
+  @keyframes star-twinkle {
+    0%, 100% { transform: scale(1); opacity: 0.85; }
+    50% { transform: scale(1.16) rotate(8deg); opacity: 1; }
+  }
+  @keyframes petal-float {
+    0% { transform: translate3d(0, -12px, 0); opacity: 0; }
+    15% { opacity: 0.8; }
+    85% { opacity: 0.7; }
+    100% { transform: translate3d(28px, 180px, 0) rotate(130deg); opacity: 0; }
+  }
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-pink font-body text-sm leading-[22px] tracking-[0.2px] text-oxblood antialiased; }
+  section[id] { scroll-margin-top: 60px; }
+  button { cursor: pointer; }
+  ::selection { @apply bg-oxblood text-cream; }
+  :focus-visible { outline: 3px solid var(--color-rose); outline-offset: 2px; }
+}
+
+@utility section-shell {
+  @apply mx-auto max-w-7xl px-6 py-16 md:px-12 lg:py-[88px];
+}
+@utility heading-xl {
+  @apply font-display text-[44px] leading-none tracking-wide uppercase md:text-[72px];
+}
+@utility heading-lg {
+  @apply font-display text-[32px] leading-[1.08] tracking-[0.6px] uppercase md:text-5xl;
+}
+@utility heading-md {
+  @apply font-display text-2xl leading-7 tracking-[0.3px];
+}
+@utility script-lg {
+  @apply font-script text-[30px] leading-9 md:text-[40px] md:leading-[46px];
+}
+@utility script-md {
+  @apply font-script text-[28px] leading-[34px];
+}
+@utility eyebrow {
+  @apply text-xs leading-4 tracking-[0.8px] uppercase;
+}
+@utility field {
+  @apply w-full min-w-0 rounded-sm border border-mauve bg-blush-light px-4 py-2 text-base text-oxblood placeholder:text-mauve md:text-sm md:leading-6;
+}
+@utility bg-awning {
+  background-image: repeating-linear-gradient(90deg, var(--color-oxblood) 0 44px, var(--color-pink) 44px 88px);
+}
+@utility bg-checker {
+  background-image: repeating-linear-gradient(90deg, var(--color-pink) 0 28px, var(--color-oxblood) 28px 56px);
+}
+@utility lace-top {
+  background: radial-gradient(circle at 16px 16px, var(--color-cream) 12px, transparent 13px) repeat-x 0 0 / 32px 20px;
+}
+@utility lace-bottom {
+  background: radial-gradient(circle at 16px 0, var(--color-cream) 12px, transparent 13px) repeat-x 0 0 / 32px 20px;
+}
+@utility notepad-lines {
+  background-image: repeating-linear-gradient(to bottom, transparent 0 27px, var(--color-line) 27px 28px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, ::before, ::after { animation: none !important; transition: none !important; }
+}
