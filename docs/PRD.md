@@ -8,7 +8,7 @@
 
 1. One page: hero, about, skills, work, packages, contact.
 2. Work can be filtered by type, and each project opens a detail view.
-3. Choosing a package fills it in on the contact form.
+3. Choosing a package fills it in on the contact form. With no packages, the section is hidden.
 4. The form prepares an email to Disha.
 5. All content is edited in one file.
 6. Works on phones, by keyboard and with reduced motion.
@@ -19,11 +19,11 @@
 ## Phases
 
 1. Template with placeholders (done).
-2. Real details, photos and projects from the client.
+2. Real details, photos and projects from the client (text done; photos and results open).
 3. Client review, domain and launch.
 
 ## Open questions
 
-- Which projects and results may be shown publicly?
-- Does she want to publish packages and prices, or should that section be removed?
-- Email address, Instagram handle, photos and domain to use.
+- May the internship companies and their client be named publicly, and are there results to show?
+- Does she want to publish packages and prices? The section is hidden for now.
+- Instagram handle, project images, a larger portrait and the domain.

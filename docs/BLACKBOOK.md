@@ -12,7 +12,7 @@ client's details can be added in one file.
 **Method.** The design was split into section components, with content separated into a typed file. Behaviour that can
 go wrong (placeholders, filter, enquiry email) sits in tested functions. See [ARCHITECTURE](ARCHITECTURE.md).
 
-**Status.** Template complete with placeholder content. Not deployed.
+**Status.** Real text filled in; Instagram link and project images open. Not deployed.
 
 **Future scope.** Real content and photos, domain, form service, social sharing image.
 
@@ -20,6 +20,9 @@ go wrong (placeholders, filter, enquiry email) sits in tested functions. See [AR
 
 ### 2026-12-22
 
+- Filled in the client's details from her CV. Date of birth, phone number and school marks were left out on purpose.
+- Projects now show role, work and dates; an outcome box appears only when there is a confirmed result.
+- Hid the packages section, because there are no real packages or prices yet.
 - Built the template from the pink scrapbook design. The cream editorial design was the alternative.
 - The design's sample brands, results, prices and follower counts were left out: they are not the client's real
   figures. Marked placeholders take their place.

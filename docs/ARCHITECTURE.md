@@ -16,7 +16,7 @@ src/content/site.ts ──> section components ──> src/app/page.tsx ──> 
 | `public/images/` | Photos |
 
 Only `Work`, `CaseStudyDialog`, `Packages`, `EnquiryForm` and `EnquiryProvider` run code in the browser.
-`EnquiryProvider` shares the chosen package between the package cards and the form.
+`EnquiryProvider` shares the chosen topic between the package cards and the form.
 
 ## Decisions
 
