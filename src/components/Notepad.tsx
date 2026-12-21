@@ -7,9 +7,7 @@ export function Notepad({ items, signature }: { items: string[]; signature: stri
         <div aria-hidden="true" className={`${TAPE} -top-3 -right-4 rotate-45`} />
         <div aria-hidden="true" className={`${TAPE} -bottom-3 -left-4 -rotate-45`} />
         <h3 className="heading-md mb-4 uppercase">
-          Currently
-          <br />
-          creating
+          I’ve made
           <br />
           content for
         </h3>

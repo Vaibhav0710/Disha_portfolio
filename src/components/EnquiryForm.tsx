@@ -4,14 +4,12 @@ import { useState, type FormEvent } from "react";
 import { site } from "@/content/site";
 import { buildEnquiryMailto, type EnquiryMode } from "@/lib/enquiry";
 import { isPlaceholder } from "@/lib/placeholders";
-import { useSelectedPackage } from "./EnquiryProvider";
+import { ENQUIRY_TOPICS, useSelectedTopic } from "./EnquiryProvider";
 
 const MODES: { value: EnquiryMode; label: string }[] = [
-  { value: "call", label: "Book a discovery call" },
-  { value: "quote", label: "Request a custom quote" },
+  { value: "call", label: "Book a call" },
+  { value: "quote", label: "Ask for a quote" },
 ];
-const CUSTOM_SCOPE = "Something else";
-const packageNames = [...site.packages.items.map((item) => item.name), CUSTOM_SCOPE];
 
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
@@ -29,7 +27,7 @@ function Options({ values }: { values: string[] }) {
 export function EnquiryForm() {
   const [mode, setMode] = useState<EnquiryMode>("call");
   const [status, setStatus] = useState("");
-  const { packageName, setPackageName } = useSelectedPackage();
+  const { topic, setTopic } = useSelectedTopic();
   const { email } = site.contact;
   const isCall = mode === "call";
 
@@ -45,7 +43,7 @@ export function EnquiryForm() {
       mode,
       name: text("name"),
       email: text("email"),
-      packageName,
+      topic,
       detail: text("detail"),
       message: text("message"),
     });
@@ -75,9 +73,9 @@ export function EnquiryForm() {
           <Field label="Email">
             <input name="email" type="email" required autoComplete="email" className="field" />
           </Field>
-          <Field label="Package interest">
-            <select value={packageName} onChange={(event) => setPackageName(event.target.value)} className="field">
-              <Options values={packageNames} />
+          <Field label="Interested in">
+            <select value={topic} onChange={(event) => setTopic(event.target.value)} className="field">
+              <Options values={ENQUIRY_TOPICS} />
             </select>
           </Field>
           <Field label={isCall ? "Preferred time" : "Budget"}>
@@ -86,14 +84,14 @@ export function EnquiryForm() {
             </select>
           </Field>
         </div>
-        <Field label="Brand link & goal">
-          <textarea name="message" rows={3} placeholder="Tell me about your brand or collaboration idea" className="field" />
+        <Field label="Message">
+          <textarea name="message" rows={3} placeholder="Tell me about your brand, role or idea" className="field" />
         </Field>
         <button
           type="submit"
           className="self-start rounded-sm bg-oxblood px-8 py-4 font-bold tracking-[0.5px] text-cream transition-colors hover:bg-oxblood-soft"
         >
-          {isCall ? "Request discovery call" : "Request custom quote"}
+          {isCall ? "Request a call" : "Request a quote"}
         </button>
         <p role="status">{status}</p>
       </form>

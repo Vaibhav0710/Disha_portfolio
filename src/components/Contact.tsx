@@ -6,7 +6,7 @@ import { Icon } from "./Icons";
 const ICON_LINK = "flex size-10 items-center justify-center rounded-sm text-cream";
 
 export function Contact() {
-  const { email, instagramHandle, instagramUrl, services } = site.contact;
+  const { email, instagramHandle, instagramUrl, linkedinUrl, services } = site.contact;
   const emailHref = isPlaceholder(email) ? undefined : `mailto:${email}`;
   const instagramHref = isPlaceholder(instagramUrl) ? undefined : instagramUrl;
 
@@ -24,6 +24,9 @@ export function Contact() {
             <div className="flex gap-4">
               <a href={instagramHref} aria-label="Instagram" className={`${ICON_LINK} bg-oxblood`}>
                 <Icon name="camera" />
+              </a>
+              <a href={linkedinUrl} aria-label="LinkedIn" className={`${ICON_LINK} bg-mauve`}>
+                <Icon name="linkedin" />
               </a>
               <a href={emailHref} aria-label="Email" className={`${ICON_LINK} bg-rose`}>
                 <Icon name="mail" />

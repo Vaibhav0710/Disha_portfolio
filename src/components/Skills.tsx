@@ -4,6 +4,21 @@ import { Star } from "./Decorations";
 
 const FOLDER_COLOURS = ["bg-rose", "bg-oxblood", "bg-leaf", "bg-mauve"];
 
+function TagList({ title, items }: { title: string; items: string[] }) {
+  return (
+    <div className="flex flex-col gap-3">
+      <h3 className="eyebrow text-plum">{title}</h3>
+      <ul className="flex flex-wrap gap-2">
+        {items.map((item) => (
+          <li key={item} className="rounded-sm border border-line bg-cream px-3 py-1.5 text-xs">
+            {item}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 function TitledList({ items }: { items: TextBlock[] }) {
   return (
     <ul className="flex flex-col gap-4 border-l-2 border-oxblood pl-4">
@@ -18,7 +33,7 @@ function TitledList({ items }: { items: TextBlock[] }) {
 }
 
 export function Skills() {
-  const { tools, disciplines, highlights } = site.skills;
+  const { tools, disciplines, highlights, courses, languages } = site.skills;
 
   return (
     <section id="skills" className="section-shell">
@@ -48,6 +63,12 @@ export function Skills() {
           <p className="eyebrow text-rose">Highlights</p>
           <TitledList items={highlights} />
         </div>
+      </div>
+      <div className="mt-12 grid gap-8 lg:grid-cols-3">
+        <div className="lg:col-span-2">
+          <TagList title="Courses" items={courses} />
+        </div>
+        <TagList title="Languages" items={languages} />
       </div>
     </section>
   );

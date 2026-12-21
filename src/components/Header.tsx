@@ -5,7 +5,7 @@ const NAV_LINKS = [
   { href: "#about", label: "About" },
   { href: "#skills", label: "Toolkit" },
   { href: "#work", label: "Work" },
-  { href: "#packages", label: "Packages" },
+  ...(site.packages.items.length > 0 ? [{ href: "#packages", label: "Packages" }] : []),
 ];
 
 export function Header() {

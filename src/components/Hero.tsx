@@ -26,7 +26,7 @@ export function Hero() {
           </div>
           <div className="flex flex-wrap justify-center gap-4 pt-2">
             <a href="#contact" className={`${BUTTON} border-oxblood bg-oxblood text-cream hover:bg-oxblood-soft`}>
-              Book a discovery call
+              Get in touch
             </a>
             <a href="#work" className={`${BUTTON} border-mauve bg-blush hover:bg-pink-deep`}>
               See my work

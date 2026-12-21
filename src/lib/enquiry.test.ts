@@ -5,7 +5,7 @@ const enquiry: Enquiry = {
   mode: "call",
   name: "Asha & Co",
   email: "asha@example.com",
-  packageName: "Starter",
+  topic: "Meta Ads",
   detail: "Weekday morning",
   message: "Launch in May?\nCall me.",
 };
@@ -19,7 +19,7 @@ describe("buildEnquiryMailto", () => {
     const link = buildEnquiryMailto("hello@example.com", enquiry);
 
     expect(link.startsWith("mailto:hello@example.com?")).toBe(true);
-    expect(parse(link).get("subject")).toBe("Discovery call request from Asha & Co");
+    expect(parse(link).get("subject")).toBe("Call request from Asha & Co");
     expect(parse(link).get("body")).toContain("Launch in May?\nCall me.");
   });
 
@@ -30,7 +30,7 @@ describe("buildEnquiryMailto", () => {
   it("labels the detail as a budget for quotes", () => {
     const link = buildEnquiryMailto("a@b.co", { ...enquiry, mode: "quote", detail: "Not sure yet" });
 
-    expect(parse(link).get("subject")).toContain("Custom quote");
+    expect(parse(link).get("subject")).toBe("Quote request from Asha & Co");
     expect(parse(link).get("body")).toContain("Budget: Not sure yet");
   });
 });

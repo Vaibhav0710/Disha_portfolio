@@ -36,17 +36,21 @@ export function CaseStudyDialog({ study, onClose }: { study: CaseStudy; onClose:
           </button>
         </div>
         <div>
-          <h4 className="eyebrow text-rose">The challenge</h4>
-          <p className="mt-1">{study.challenge}</p>
+          <h4 className="eyebrow text-rose">My role</h4>
+          <p className="mt-1">{study.role}</p>
         </div>
         <div>
-          <h4 className="eyebrow text-rose">The strategy</h4>
-          <p className="mt-1">{study.strategy}</p>
+          <h4 className="eyebrow text-rose">What I did</h4>
+          <ul className="mt-1 list-disc space-y-1 pl-5">
+            {study.work.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
         </div>
         <div className="flex flex-col justify-between gap-4 rounded-sm border border-line bg-blush-light p-4 sm:flex-row sm:items-center">
           <div>
-            <h4 className="eyebrow">The outcome</h4>
-            <p className="mt-1 text-xl font-bold">{study.outcome}</p>
+            <h4 className="eyebrow">{study.outcome ? "The outcome" : "When"}</h4>
+            <p className="mt-1 text-xl font-bold">{study.outcome ?? study.period}</p>
           </div>
           <a href="#contact" onClick={onClose} className="shrink-0 rounded-sm bg-oxblood px-6 py-2 text-center font-bold text-cream">
             Discuss a project

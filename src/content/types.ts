@@ -12,10 +12,11 @@ export type CaseStudy = {
   /** Path under public/, e.g. "/images/work-one.jpg". Null shows a labelled placeholder. */
   image: string | null;
   imageAlt: string;
-  result: string;
-  challenge: string;
-  strategy: string;
-  outcome: string;
+  period: string;
+  role: string;
+  work: string[];
+  /** A real, confirmed result. Null hides the outcome box. */
+  outcome: string | null;
 };
 
 export type ServicePackage = {
@@ -36,7 +37,7 @@ export type SiteContent = {
   firstName: string;
   tagline: string;
   seo: { title: string; description: string; url: string | null };
-  contact: { email: string; instagramHandle: string; instagramUrl: string; services: string };
+  contact: { email: string; instagramHandle: string; instagramUrl: string; linkedinUrl: string; services: string };
   hero: { title: [string, string]; roles: string; metrics: Metric[] };
   about: {
     intro: string[];
@@ -44,9 +45,10 @@ export type SiteContent = {
     portrait: string | null;
     portraitAlt: string;
   };
-  skills: { tools: Tool[]; disciplines: TextBlock[]; highlights: TextBlock[] };
+  skills: { tools: Tool[]; disciplines: TextBlock[]; highlights: TextBlock[]; courses: string[]; languages: string[] };
   ticker: string[];
-  work: { intro: string; creatingFor: string[]; caseStudies: CaseStudy[] };
+  work: { intro: string; madeFor: string[]; caseStudies: CaseStudy[] };
+  /** With no items, the section, its menu link and its form options are hidden. */
   packages: { intro: string; items: ServicePackage[] };
-  enquiry: { callWindows: string[]; budgets: string[] };
+  enquiry: { topics: string[]; callWindows: string[]; budgets: string[] };
 };

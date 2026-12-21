@@ -2,7 +2,7 @@
 
 import { site } from "@/content/site";
 import type { ServicePackage } from "@/content/types";
-import { useSelectedPackage } from "./EnquiryProvider";
+import { useSelectedTopic } from "./EnquiryProvider";
 
 function PackageCard({ item, onSelect }: { item: ServicePackage; onSelect: () => void }) {
   const frame = item.featured ? "border-2 border-oxblood" : "border border-line";
@@ -34,8 +34,9 @@ function PackageCard({ item, onSelect }: { item: ServicePackage; onSelect: () =>
 }
 
 export function Packages() {
-  const { setPackageName } = useSelectedPackage();
+  const { setTopic } = useSelectedTopic();
   const { intro, items } = site.packages;
+  if (items.length === 0) return null;
 
   return (
     <section id="packages" className="section-shell">
@@ -48,7 +49,7 @@ export function Packages() {
       </div>
       <div className="grid gap-6 lg:grid-cols-3">
         {items.map((item) => (
-          <PackageCard key={item.id} item={item} onSelect={() => setPackageName(item.name)} />
+          <PackageCard key={item.id} item={item} onSelect={() => setTopic(item.name)} />
         ))}
       </div>
     </section>

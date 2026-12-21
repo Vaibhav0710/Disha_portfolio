@@ -4,7 +4,7 @@ export type Enquiry = {
   mode: EnquiryMode;
   name: string;
   email: string;
-  packageName: string;
+  topic: string;
   /** Preferred call window or budget, depending on the mode. */
   detail: string;
   message: string;
@@ -13,11 +13,11 @@ export type Enquiry = {
 /** Builds a mailto link that opens the visitor's email app with the enquiry filled in. */
 export function buildEnquiryMailto(recipient: string, enquiry: Enquiry): string {
   const isCall = enquiry.mode === "call";
-  const subject = `${isCall ? "Discovery call" : "Custom quote"} request from ${enquiry.name}`;
+  const subject = `${isCall ? "Call" : "Quote"} request from ${enquiry.name}`;
   const body = [
     `Name: ${enquiry.name}`,
     `Email: ${enquiry.email}`,
-    `Package: ${enquiry.packageName}`,
+    `Interested in: ${enquiry.topic}`,
     `${isCall ? "Preferred time" : "Budget"}: ${enquiry.detail}`,
     "",
     enquiry.message,

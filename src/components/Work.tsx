@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { site } from "@/content/site";
 import type { CaseStudy } from "@/content/types";
-import { filterCaseStudies, WORK_FILTERS, type WorkFilter } from "@/lib/work";
+import { availableFilters, filterCaseStudies, type WorkFilter } from "@/lib/work";
 import { CaseStudyDialog } from "./CaseStudyDialog";
 import { Icon } from "./Icons";
 import { Notepad } from "./Notepad";
@@ -19,14 +19,14 @@ function CaseStudyCard({ study, onOpen }: { study: CaseStudy; onOpen: () => void
         <p className="text-xs leading-[18px] uppercase">{study.summary}</p>
       </div>
       <div className="flex items-center justify-between gap-4 border-t border-line px-6 py-4">
-        <p className="font-display text-xl">{study.result}</p>
+        <p className="font-display text-xl">{study.period}</p>
         <button
           type="button"
           onClick={onOpen}
-          aria-label={`Read study: ${study.title}`}
+          aria-label={`See the work: ${study.title}`}
           className="flex shrink-0 items-center gap-1 py-2 text-xs font-bold uppercase text-rose hover:text-oxblood"
         >
-          Read study <Icon name="arrow" />
+          See the work <Icon name="arrow" />
         </button>
       </div>
     </article>
@@ -36,7 +36,7 @@ function CaseStudyCard({ study, onOpen }: { study: CaseStudy; onOpen: () => void
 export function Work() {
   const [filter, setFilter] = useState<WorkFilter>("all");
   const [openStudy, setOpenStudy] = useState<CaseStudy | null>(null);
-  const { intro, creatingFor, caseStudies } = site.work;
+  const { intro, madeFor, caseStudies } = site.work;
 
   return (
     <section id="work" className="border-b border-line">
@@ -50,7 +50,7 @@ export function Work() {
             </h2>
             <p className="max-w-prose uppercase">{intro}</p>
             <div role="group" aria-label="Filter work by type" className="flex flex-wrap gap-1 pt-2">
-              {WORK_FILTERS.map(({ value, label }) => (
+              {availableFilters(caseStudies).map(({ value, label }) => (
                 <button
                   key={value}
                   type="button"
@@ -63,7 +63,7 @@ export function Work() {
               ))}
             </div>
           </div>
-          <Notepad items={creatingFor} signature={site.firstName} />
+          <Notepad items={madeFor} signature={site.firstName} />
         </div>
         <div className="grid gap-6 md:grid-cols-3">
           {filterCaseStudies(caseStudies, filter).map((study) => (

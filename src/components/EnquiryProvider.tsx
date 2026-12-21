@@ -3,20 +3,22 @@
 import { createContext, useContext, useMemo, useState } from "react";
 import { site } from "@/content/site";
 
-type SelectedPackage = { packageName: string; setPackageName: (name: string) => void };
+export const ENQUIRY_TOPICS = [...site.packages.items.map((item) => item.name), ...site.enquiry.topics];
 
-const EnquiryContext = createContext<SelectedPackage | null>(null);
+type SelectedTopic = { topic: string; setTopic: (topic: string) => void };
 
-/** Shares the chosen package between the package cards and the contact form. */
+const EnquiryContext = createContext<SelectedTopic | null>(null);
+
+/** Shares the chosen topic between the package cards and the contact form. */
 export function EnquiryProvider({ children }: { children: React.ReactNode }) {
-  const [packageName, setPackageName] = useState(site.packages.items[0].name);
-  const value = useMemo(() => ({ packageName, setPackageName }), [packageName]);
+  const [topic, setTopic] = useState(ENQUIRY_TOPICS[0]);
+  const value = useMemo(() => ({ topic, setTopic }), [topic]);
 
   return <EnquiryContext.Provider value={value}>{children}</EnquiryContext.Provider>;
 }
 
-export function useSelectedPackage(): SelectedPackage {
+export function useSelectedTopic(): SelectedTopic {
   const context = useContext(EnquiryContext);
-  if (!context) throw new Error("useSelectedPackage must be used inside EnquiryProvider");
+  if (!context) throw new Error("useSelectedTopic must be used inside EnquiryProvider");
   return context;
 }
